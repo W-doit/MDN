@@ -250,9 +250,38 @@ function renderSections(sections: any[], selectedSection: string, setSelectedSec
             )}
             <button
               className={`flex-1 text-left px-2 py-1 rounded hover:bg-teal-100 ${
-                selectedSection === section.id ? "bg-teal-200 font-bold" : ""
+                selectedSection === section.id || (section.id === "fase1" && selectedSection === "1") ? "bg-teal-200 font-bold" : ""
               } ${level === 0 ? 'font-semibold text-gray-800' : 'text-sm text-gray-700'}`}
-              onClick={() => setSelectedSection(section.id)}
+              onClick={() => {
+                if (section.id === "fase1") {
+                  setSelectedSection("1");
+                  if (!expandedSections.includes("fase1")) {
+                    toggleExpanded("fase1");
+                  }
+                  if (!expandedSections.includes("1")) {
+                    toggleExpanded("1");
+                  }
+                } else if (section.id === "fase2") {
+                  setSelectedSection("3B");
+                  if (!expandedSections.includes("fase2")) {
+                    toggleExpanded("fase2");
+                  }
+                } else if (section.id === "fase3") {
+                  setSelectedSection("4");
+                  if (!expandedSections.includes("fase3")) {
+                    toggleExpanded("fase3");
+                  }
+                } else {
+                  setSelectedSection(section.id);
+                  if (section.children && section.children.length > 0 && !expandedSections.includes(section.id)) {
+                    toggleExpanded(section.id);
+                  }
+                }
+                const element = document.getElementById(section.id);
+                if (element) {
+                  element.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
             >
               {section.title}
             </button>
@@ -269,20 +298,15 @@ const Sidebar: React.FC<SidebarProps> = ({ selectedSection, setSelectedSection, 
 
   const toggleExpanded = (id: string) => {
     setExpandedSections(prev =>
-      prev.includes(id)
-        ? prev.filter(sectionId => sectionId !== id)
-        : [...prev, id]
+      prev.includes(id) ? prev.filter(sectionId => sectionId !== id) : [...prev, id]
     );
   };
 
-  if (!started) return null;
   return (
-    <aside className="w-80 bg-white border-r min-h-screen p-4 overflow-y-auto">
-      <nav>
-        <h2 className="text-lg font-semibold mb-4 text-teal-700">Secciones del Modelo de Negocio</h2>
-        {renderSections(sections, selectedSection, setSelectedSection, expandedSections, toggleExpanded)}
-      </nav>
-    </aside>
+    <div className="w-full max-w-xs p-4 bg-white border rounded-lg shadow-md">
+      <h2 className="text-lg font-semibold text-gray-800 mb-4">Índice</h2>
+      {renderSections(sections, selectedSection, setSelectedSection, expandedSections, toggleExpanded)}
+    </div>
   );
 };
 

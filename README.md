@@ -8,6 +8,13 @@ Aplicación web profesional y minimalista en React (Vite), TypeScript y Tailwind
 - Pantalla de bienvenida para ingresar nombre del negocio y logo.
 - Toggle global para cambiar entre modo "Editar" y "Vista previa".
 - Persistencia de datos en localStorage.
+- **Business Model Canvas** interactivo con los 9 bloques fundamentales:
+  - Modo entrada: Formularios editables con persistencia en localStorage
+  - Modo visualización: Infografía visual con paleta de colores pastel
+- Análisis de mercado con visualizaciones TAM-SAM-SOM, matriz PESTEL.
+- Mapas de stakeholders con matrices de poder/interés e impacto/influencia.
+- Buyer personas con diagramas y plantillas editables.
+- Plan económico-financiero con tablas y gráficos de inversiones, costes y métricas.
 - Diseño minimalista, profesional y accesible.
 - Arquitectura escalable con componentes individuales por sección.
 - Todo el contenido y la interfaz en español.
@@ -22,7 +29,12 @@ MDN/
 │   ├── components/
 │   │   ├── Sidebar.tsx
 │   │   ├── SectionRenderer.tsx
-│   │   └── WelcomeScreen.tsx
+│   │   ├── WelcomeScreen.tsx
+│   │   ├── Section_1.tsx
+│   │   ├── Section_2.tsx
+│   │   ├── Section_3.tsx
+│   │   ├── BMCInputs.tsx
+│   │   └── BMCOutput.tsx
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── index.css
@@ -53,4 +65,4 @@ MDN/
 - Todo el texto y las instrucciones deben mantenerse en español para coherencia y accesibilidad.
 
 ---
-Desarrollado con ❤️ por el equipo MDN.
+Desarrollado con ❤️ por el equipo W-DOIT.
